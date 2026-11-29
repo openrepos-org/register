@@ -9,7 +9,12 @@
   },
   "openrepos.sh": {},
   "repos.one": {},
-  "sourcepage.io": {},
+  "sourcepage.io": {
+  "codepath": {
+    "repo": "https://github.com/MASTERCRAFT17/CodePath",
+    "target": "mastercraft17.github.io"
+  }
+},
   "sourcepage.org": {},
   "sourcepage.sh": {}
 }
