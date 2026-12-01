@@ -5,6 +5,10 @@
     "kubecell": {
       "repo": "https://github.com/taosher/KubeCell",
       "target": "kubecell.pages.dev"
+    },
+    "scinfra": {
+      "repo": "https://github.com/SciINFRA/SciINFRA",
+      "target": "scinfra.github.io"
     }
   },
   "openrepos.sh": {},
