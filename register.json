@@ -3,8 +3,8 @@
   "openrepos.io": {},
   "openrepos.org": {
     "kubecell": {
-      "repo": "https://github.com/taosher/KubeCell",
-      "target": "kubecell.pages.dev"
+      "repo": "https://github.com/Guilded-Studios/Guilded-Frontend",
+      "target": "guilded.openrepos.org"
     }
   },
   "openrepos.sh": {},
