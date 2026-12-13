@@ -2,13 +2,18 @@
   "$schema": "./schema/register.schema.json",
   "openrepos.io": {},
   "openrepos.org": {
-    "kubecell": {
-      "repo": "https://github.com/taosher/KubeCell",
-      "target": "kubecell.pages.dev"
+    "dcr": {
+      "repo": "https://github.com/dexoron-dev/dcr",
+      "target": "dcr-tool.ru"
     }
   },
   "openrepos.sh": {},
-  "repos.one": {},
+  "repos.one": {
+    "dcr": {
+      "repo": "https://github.com/dexoron-dev/dcr",
+      "target": "dcr-tool.ru"
+    }
+  },
   "sourcepage.io": {},
   "sourcepage.org": {},
   "sourcepage.sh": {}
