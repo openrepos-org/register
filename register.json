@@ -9,7 +9,12 @@
   },
   "openrepos.sh": {},
   "repos.one": {},
-  "sourcepage.io": {},
+  "sourcepage.io": {
+    "zolqari": {
+      "repo": "https://github.com/jyothiprajith1323/zolqari",
+      "target": "zolqari.pages.dev"
+    }
+  },
   "sourcepage.org": {},
   "sourcepage.sh": {}
 }
