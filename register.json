@@ -10,6 +10,11 @@
   "openrepos.sh": {},
   "repos.one": {},
   "sourcepage.io": {},
-  "sourcepage.org": {},
+  "sourcepage.org": {
+    "roninprotocol": {
+      "repo": "https://github.com/dsaklakov/ronin-protocol-website",
+      "target": "ronin-protocol.vercel.app"
+    }
+  },
   "sourcepage.sh": {}
 }
