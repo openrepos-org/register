@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OpenRepos Register</title>
+    <meta
+      name="description"
+      content="Browse, validate, and preview free open source subdomain claims across the seven OpenRepos domains."
+    />
+    <meta property="og:title" content="OpenRepos Register" />
+    <meta
+      property="og:description"
+      content="Browse, validate, and preview free open source subdomain claims across the seven OpenRepos domains."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <img src="/assets/logo.svg" alt="OpenRepos logo" width="32" height="32" class="brand-logo" />
+          <div>
+            <h1>OpenRepos Register</h1>
+            <p class="subtitle">Free subdomains for open source projects across 7 domains</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <span id="draft-badge" class="draft-indicator hidden">0 draft changes</span>
+          <button id="btn-export-top" type="button" class="btn btn-secondary">Download register.json</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="summary-grid" aria-label="Registry summary">
+        <div class="stat-card">
+          <span class="stat-label">Active Claims</span>
+          <strong id="stat-claims" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Supported Domains</span>
+          <strong id="stat-domains" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Allowed Target Rules</span>
+          <strong id="stat-targets" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Reserved Names</span>
+          <strong id="stat-reserved" class="stat-value">0</strong>
+        </div>
+      </section>
+
+      <nav class="tabs" role="tablist" aria-label="Workspace sections">
+        <button type="button" role="tab" class="tab active" data-tab="claims" aria-selected="true">
+          Claims
+        </button>
+        <button type="button" role="tab" class="tab" data-tab="claim" aria-selected="false">
+          Claim &amp; Validate
+        </button>
+        <button type="button" role="tab" class="tab" data-tab="rules" aria-selected="false">
+          Domains &amp; Rules
+        </button>
+        <button type="button" role="tab" class="tab" data-tab="dns" aria-selected="false">
+          Validate &amp; DNS Preview
+        </button>
+      </nav>
+
+      <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+      <!-- TAB 1: CLAIMS -->
+      <section id="panel-claims" class="panel" role="tabpanel">
+        <div class="toolbar">
+          <input
+            id="search-claims"
+            type="search"
+            class="input"
+            placeholder="Filter by subdomain, repo, or CNAME target..."
+            aria-label="Filter claims"
+          />
+          <select id="filter-domain" class="input select" aria-label="Filter by domain">
+            <option value="">All domains</option>
+          </select>
+        </div>
+
+        <div id="claims-list" class="claims-list"></div>
+      </section>
+
+      <!-- TAB 2: CLAIM & VALIDATE -->
+      <section id="panel-claim" class="panel hidden" role="tabpanel">
+        <div class="two-col">
+          <form id="claim-form" class="card" novalidate>
+            <h2 class="card-title">Draft a Subdomain Claim</h2>
+            <p class="card-desc">
+              Validates against the exact rules from <code>scripts/validate.mjs</code>,
+              <code>targets.json</code>, and <code>reserved.json</code>. Draft edits stay in memory
+              until you export <code>register.json</code> for a pull request.
+            </p>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="input-subdomain">Subdomain</label>
+                <input
+                  id="input-subdomain"
+                  name="subdomain"
+                  type="text"
+                  class="input mono"
+                  placeholder="awesome-project"
+                  autocomplete="off"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label for="input-domain">Domain</label>
+                <select id="input-domain" name="domain" class="input mono"></select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="input-repo">GitHub Repository URL</label>
+              <input
+                id="input-repo"
+                name="repo"
+                type="url"
+                class="input mono"
+                placeholder="https://github.com/octocat/awesome-project"
+                autocomplete="off"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="input-target">CNAME Target Host</label>
+              <input
+                id="input-target"
+                name="target"
+                type="text"
+                class="input mono"
+                placeholder="octocat.github.io"
+                autocomplete="off"
+                required
+              />
+            </div>
+
+            <fieldset class="fieldset">
+              <legend>Optional Verification TXT Record</legend>
+              <div class="field-row">
+                <div class="field">
+                  <label for="input-txt-name">TXT Name</label>
+                  <input
+                    id="input-txt-name"
+                    name="txtName"
+                    type="text"
+                    class="input mono"
+                    placeholder="_gitlab-pages-verification-code"
+                    autocomplete="off"
+                  />
+                </div>
+                <div class="field">
+                  <label for="input-txt-value">TXT Value</label>
+                  <input
+                    id="input-txt-value"
+                    name="txtValue"
+                    type="text"
+                    class="input mono"
+                    placeholder="gitlab-pages-verification-code=abc123"
+                    autocomplete="off"
+                  />
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="form-actions">
+              <button type="submit" id="btn-validate" class="btn btn-secondary">Validate</button>
+              <button type="button" id="btn-save-draft" class="btn btn-primary">Add to Draft</button>
+            </div>
+          </form>
+
+          <div class="card">
+            <h2 class="card-title">Validation Output &amp; Snippets</h2>
+            <div id="validation-result" class="validation-empty">
+              Enter claim details and click <strong>Validate</strong> to check naming, reserved words,
+              duplicate repositories, target allowlist, and generate your PR snippet and README badges.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: DOMAINS & RULES -->
+      <section id="panel-rules" class="panel hidden" role="tabpanel">
+        <div class="two-col">
+          <div class="card">
+            <h2 class="card-title">Supported Domains (<code>domains.json</code>)</h2>
+            <ul id="domains-list" class="clean-list mono"></ul>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Allowed Targets (<code>targets.json</code>)</h2>
+            <ul id="targets-list" class="clean-list mono"></ul>
+          </div>
+        </div>
+
+        <div class="card spacer-top">
+          <h2 class="card-title">Reserved Subdomains (<code>reserved.json</code>)</h2>
+          <p class="card-desc">
+            These names protect infrastructure and prevent impersonation and cannot be claimed.
+          </p>
+          <div id="reserved-grid" class="reserved-grid mono"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: VALIDATE & DNS PREVIEW -->
+      <section id="panel-dns" class="panel hidden" role="tabpanel">
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header-row">
+              <h2 class="card-title">CLI Validator (<code>scripts/validate.mjs</code>)</h2>
+              <button id="btn-run-validate" type="button" class="btn btn-secondary">Run Validator</button>
+            </div>
+            <p class="card-desc">
+              Runs the repository's <code>scripts/validate.mjs</code> against <code>register.json</code> on disk.
+            </p>
+            <pre id="validate-output" class="code-box">Click "Run Validator" to execute scripts/validate.mjs.</pre>
+          </div>
+
+          <div class="card">
+            <div class="card-header-row">
+              <h2 class="card-title">DNS Sync Preview (<code>scripts/sync-dns.mjs</code>)</h2>
+              <label class="checkbox-label">
+                <input id="chk-prune" type="checkbox" checked />
+                <span>--prune</span>
+              </label>
+            </div>
+            <p class="card-desc">
+              Dry-run diff comparing the working draft against the baseline <code>register.json</code>.
+            </p>
+            <div id="dns-diff-list" class="dns-diff-list"></div>
+          </div>
+        </div>
+
+        <div class="card spacer-top">
+          <div class="card-header-row">
+            <h2 class="card-title">Working <code>register.json</code></h2>
+            <div class="button-group">
+              <button id="btn-copy-json" type="button" class="btn btn-secondary">Copy JSON</button>
+              <button id="btn-download-json" type="button" class="btn btn-secondary">Download</button>
+              <button id="btn-reset-draft" type="button" class="btn btn-danger">Reset Draft</button>
+            </div>
+          </div>
+          <pre id="full-json" class="code-box"></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>OpenRepos Register · MIT License</span>
+        <span>All draft changes stay in memory; export <code>register.json</code> to open a pull request.</span>
+      </div>
+    </footer>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

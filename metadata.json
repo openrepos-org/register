@@ -1,0 +1,5 @@
+{
+  "name": "OpenRepos Register",
+  "description": "Browse, validate, and preview free open source subdomain claims across the seven OpenRepos domains.",
+  "requestFramePermissions": []
+}

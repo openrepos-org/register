@@ -1,0 +1,21 @@
+{
+  "name": "openrepos-register",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Web console and validation server for the OpenRepos Register repository.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "build": "node --check server.mjs && node --check public/app.js && node scripts/validate.mjs",
+    "lint": "node --check server.mjs && node --check public/app.js && node --check scripts/lib.mjs && node --check scripts/validate.mjs && node --check scripts/sync-dns.mjs",
+    "validate": "node scripts/validate.mjs",
+    "sync-dns:dry": "node scripts/sync-dns.mjs --dry-run"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
