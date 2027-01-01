@@ -5,6 +5,10 @@
     "kubecell": {
       "repo": "https://github.com/taosher/KubeCell",
       "target": "kubecell.pages.dev"
+    },
+    "odp": {
+      "repo": "https://github.com/object-digital-passport/specifications",
+      "target": "object-digital-passport.github.io"
     }
   },
   "openrepos.sh": {},
